@@ -1,7 +1,7 @@
 # ChunkY Makefile
 
 OBJS=main.o fetch.o
-LDLIBS=-ltls
+LDLIBS=-lcurl
 CFLAGS=-Wall -Wextra
 OUT=chunky
 
@@ -11,10 +11,10 @@ $(OUT): $(OBJS)
 	@gcc -o $@ $^ $(LDLIBS)
 
 main.o: main.c
-	@gcc -o $@ $^ $(CFLAGS)
+	@gcc -c -o $@ $^ $(CFLAGS)
 	
 fetch.o: fetch.c fetch.h
-	@gcc -o $@ $< $(CFLAGS)
+	@gcc -c -o $@ $< $(CFLAGS)
 
 run:
 	@$(MAKE)
